@@ -1,5 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router'
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 
 export const routes: RouteRecordRaw[] = [
   {
@@ -47,6 +47,11 @@ export const routes: RouteRecordRaw[] = [
         },
       },
       {
+        path: 'note/:slug',
+        name: 'note-detail',
+        component: () => import('@/views/note/detail.vue'),
+      },
+      {
         path: 'about',
         name: 'about',
         component: () => import('@/views/about/index.vue'),
@@ -64,8 +69,11 @@ export const routes: RouteRecordRaw[] = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
-  routes: routes,
+  history: createWebHashHistory(),
+  routes,
+  scrollBehavior(_to, _from, savedPosition) {
+    return savedPosition ?? { top: 0 }
+  },
 })
 
 export default router

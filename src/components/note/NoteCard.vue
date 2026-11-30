@@ -8,92 +8,126 @@ defineProps<{
 </script>
 
 <template>
-  <a
-    :href="note.link"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="note-card group"
+  <RouterLink
+    :to="{ name: 'note-detail', params: { slug: note.slug } }"
+    class="note-row"
   >
-    <div class="flex items-start justify-between mb-3">
+    <time class="note-date" :datetime="note.date">
+      {{ note.date }}
+    </time>
+
+    <div class="note-content">
       <h3 class="note-title">{{ note.title }}</h3>
-      <Icon
-        icon="mdi:open-in-new"
-        class="external-icon"
-      />
-    </div>
+      <p class="note-summary">{{ note.summary }}</p>
 
-    <p class="note-summary">{{ note.summary }}</p>
-
-    <div class="flex items-center justify-between mt-4">
-      <span class="note-date">{{ note.date }}</span>
-
-      <div class="flex flex-wrap gap-1.5">
-        <span
-          v-for="tag in note.tags"
-          :key="tag"
-          class="note-tag"
-        >
-          {{ tag }}
+      <div class="note-tags">
+        <span v-for="tag in note.tags" :key="tag" class="note-tag">
+          #{{ tag }}
         </span>
       </div>
     </div>
-  </a>
+
+    <Icon
+      icon="mdi:arrow-up-right"
+      class="note-arrow"
+      aria-hidden="true"
+    />
+  </RouterLink>
 </template>
 
 <style scoped>
-.note-card {
-  display: block;
-  padding: 18px 20px;
-  border-radius: 14px;
-  backdrop-filter: blur(12px);
-  background: var(--color-card);
-  border: 1px solid var(--color-border);
-  transition: all 0.3s var(--ease-out-expo);
+.note-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  align-items: start;
+  padding: 26px 4px;
+  border-bottom: 1px solid var(--color-border);
   text-decoration: none;
 }
 
-.note-card:hover {
-  border-color: var(--color-border-hover);
-  box-shadow: 0 0 24px rgba(34, 211, 238, 0.12);
-  transform: translateY(-2px);
-}
-
-.note-title {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--color-text);
-  line-height: 1.4;
-}
-
-.external-icon {
-  font-size: 18px;
-  color: var(--color-text-muted);
-  flex-shrink: 0;
-  margin-left: 12px;
-  transition: color 0.3s ease;
-}
-
-.note-card:hover .external-icon {
-  color: var(--color-primary);
-}
-
-.note-summary {
-  font-size: 13px;
-  color: var(--color-text-secondary);
-  line-height: 1.6;
+.note-row:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
 }
 
 .note-date {
-  font-size: 12px;
+  grid-column: 1 / -1;
   color: var(--color-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.note-content {
+  min-width: 0;
+}
+
+.note-title {
+  color: var(--color-text);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease;
+}
+
+.note-row:hover .note-title,
+.note-row:focus-visible .note-title {
+  color: var(--color-primary);
+}
+
+.note-arrow {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 20px;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.note-row:hover .note-arrow,
+.note-row:focus-visible .note-arrow {
+  color: var(--color-primary);
+  transform: translate(2px, -2px);
+}
+
+.note-summary {
+  margin-top: 8px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 14px;
 }
 
 .note-tag {
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-size: 11px;
-  background: var(--color-bg);
-  color: var(--color-text-secondary);
-  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+@media (min-width: 640px) {
+  .note-row {
+    grid-template-columns: 108px minmax(0, 1fr) 20px;
+    gap: 20px;
+  }
+
+  .note-date {
+    grid-column: auto;
+    padding-top: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-title,
+  .note-arrow {
+    transition: none;
+  }
 }
 </style>

@@ -60,6 +60,8 @@ const menuList = computed(() => {
             {
               [$style.active]:
                 $route.path === menu.path ||
+                (menu.path === '/note' &&
+                  $route.path.startsWith('/note/')) ||
                 (menu.path === '/home' && $route.path === '/'),
             },
           ]"

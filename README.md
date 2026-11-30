@@ -1,48 +1,21 @@
-# .
+# HBX Lab
 
-This template should help get you started developing with Vue 3 in Vite.
+使用 Vue 3、TypeScript 和 Vite 构建的个人站点，包含技术栈、项目和学习笔记。
 
-## Recommended IDE Setup
+## 本地开发
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
+```bash
+npm ci
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+提交前运行 `npm run build`、`npx eslint .` 和 `npx oxlint .`。`npm run lint` 会自动修改文件，使用后请检查差异。
 
-```sh
-npm run build
-```
+## 添加笔记
 
-### Lint with [ESLint](https://eslint.org/)
+1. 在 `src/content/notes/` 新建 `<slug>.md`，用二级、三级标题组织正文；阅读页会据此生成目录。
+2. 在 `src/data/notes.ts` 添加同名 `slug` 的元数据，包括标题、日期、分类、标签和摘要。
+3. `category` 使用 `src/data/note-categories.ts` 中已有的 `key`；新增分类时同步更新该文件。
+4. 如需为未来的关系展示预留关联，可用 `relatedSlugs` 填写其他笔记的 `slug`。
 
-```sh
-npm run lint
-```
+笔记列表会自动汇总标签。分享文章时使用站内生成的 `/#/note/<slug>` 地址；哈希路由保证 GitHub Pages 上的文章链接可以直接打开。
