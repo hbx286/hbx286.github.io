@@ -17,7 +17,7 @@ const exploring = computed(() => profile.exploring.join(' · '))
 
 <template>
   <NCard
-    class="profile-card"
+    class="glass-card"
     :bordered="false"
     content-style="height: 100%; display: flex; flex-direction: column;"
   >
@@ -25,15 +25,18 @@ const exploring = computed(() => profile.exploring.join(' · '))
       <!-- Avatar -->
       <NAvatar :size="90" :src="profile.avatar" round />
 
-      <!-- Name -->
+      <!-- Name & Tagline -->
       <div class="text-center">
         <h2 class="text-2xl font-bold" style="color: var(--color-text)">
           {{ profile.name }}
         </h2>
+        <p class="text-sm mt-1" style="color: var(--color-text-muted)">
+          Backend · Data · AI
+        </p>
       </div>
 
       <!-- Info -->
-      <div class="grid grid-cols-2 gap-3 w-full">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
         <StatsCard title="地点" :value="profile.location">
           <template #icon>
             <Icon icon="mdi:map-marker-outline" />
@@ -61,14 +64,3 @@ const exploring = computed(() => profile.exploring.join(' · '))
     </div>
   </NCard>
 </template>
-
-<style scoped>
-.profile-card {
-  width: 100%;
-  height: 100%;
-  border-radius: 14px;
-  backdrop-filter: blur(10px);
-  background: var(--color-card);
-  border: 1px solid var(--color-border);
-}
-</style>

@@ -9,27 +9,37 @@ defineProps<{
 </script>
 
 <template>
-  <div>
-    <h3 class="group-title">{{ category }}</h3>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <NoteCard
-        v-for="note in notes"
-        :key="note.title"
-        :note="note"
-      />
+  <section class="note-group">
+    <div class="group-heading">
+      <h2 class="group-title">{{ category }}</h2>
+      <span class="group-count">{{ notes.length }} 篇笔记</span>
     </div>
-  </div>
+
+    <div>
+      <NoteCard v-for="note in notes" :key="note.slug" :note="note" />
+    </div>
+  </section>
 </template>
 
 <style scoped>
+.group-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
 .group-title {
-  font-size: 18px;
-  font-weight: 600;
   color: var(--color-text);
-  margin-bottom: 12px;
-  padding-left: 4px;
-  border-left: 3px solid var(--color-primary);
-  padding-left: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.group-count {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  white-space: nowrap;
 }
 </style>

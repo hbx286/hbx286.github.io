@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import NoteFilter from '@/components/note/NoteFilter.vue'
 import NoteGroup from '@/components/note/NoteGroup.vue'
 
@@ -10,7 +11,8 @@ defineOptions({
   name: 'NoteView',
 })
 
-const activeTag = ref('全部')
+const route = useRoute()
+const router = useRouter()
 
 const allTags = computed(() => {
   const tagSet = new Set<string>()
@@ -20,6 +22,13 @@ const allTags = computed(() => {
     }
   }
   return Array.from(tagSet).sort()
+})
+
+const activeTag = computed(() => {
+  const tag = route.query.tag
+  return typeof tag === 'string' && allTags.value.includes(tag)
+    ? tag
+    : '全部'
 })
 
 const filteredNotes = computed(() => {
@@ -41,7 +50,7 @@ const groupedNotes = computed(() => {
 })
 
 const noteCounts = computed(() => {
-  const counts: Record<string, number> = { '全部': notes.length }
+  const counts: Record<string, number> = { 全部: notes.length }
   for (const tag of allTags.value) {
     counts[tag] = notes.filter((n) => n.tags.includes(tag)).length
   }
@@ -49,21 +58,19 @@ const noteCounts = computed(() => {
 })
 
 function onTagSelect(tag: string) {
-  activeTag.value = tag
+  router.push({
+    name: 'note',
+    query: tag === '全部' ? {} : { tag },
+  })
 }
 </script>
 
 <template>
-  <div class="max-w-7xl mx-auto px-6 py-12">
-    <div class="mb-8">
-      <h1 class="text-3xl font-bold mb-3" style="color: var(--color-text)">
-        笔记
-      </h1>
-
-      <p style="color: var(--color-text-muted)">
-        后端 · 数据 · AI · 基础设施 — 记录技术实践与思考
-      </p>
-    </div>
+  <div class="note-page max-w-5xl mx-auto px-6 py-12 md:py-16">
+    <header class="note-intro">
+      <h1>笔记</h1>
+      <p class="note-description">记录学到的知识与工具的使用方法。</p>
+    </header>
 
     <template v-if="notes.length > 0">
       <div class="mb-10">
@@ -75,7 +82,7 @@ function onTagSelect(tag: string) {
         />
       </div>
 
-      <div class="space-y-10">
+      <div class="space-y-12">
         <NoteGroup
           v-for="group in groupedNotes"
           :key="group.category"
@@ -87,11 +94,64 @@ function onTagSelect(tag: string) {
 
     <div v-else class="text-center py-24">
       <div style="color: var(--color-text-muted)">
-        <p class="text-lg">暂无笔记</p>
-        <p class="text-sm mt-2">笔记正在路上，敬请期待</p>
+        <div
+          class="inline-flex h-20 w-20 items-center justify-center rounded-full mb-5 border"
+          :style="{
+            borderColor: 'var(--color-border)',
+            color: 'var(--color-text-muted)',
+          }"
+        >
+          <svg
+            class="w-8 h-8"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+            />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <polyline points="10 9 9 9 8 9" />
+          </svg>
+        </div>
+        <p class="text-lg font-medium" style="color: var(--color-text)">
+          暂无笔记
+        </p>
+        <p
+          class="text-sm mt-1.5"
+          style="color: var(--color-text-muted)"
+        >
+          暂时没有公开笔记
+        </p>
       </div>
     </div>
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.note-intro {
+  max-width: 680px;
+  margin-bottom: 32px;
+}
+
+.note-intro h1 {
+  color: var(--color-text);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.note-description {
+  margin-top: 16px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+</style>

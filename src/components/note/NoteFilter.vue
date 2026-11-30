@@ -11,10 +11,16 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="flex flex-wrap gap-3">
+  <div
+    class="flex flex-wrap gap-2"
+    role="group"
+    aria-label="按标签筛选笔记"
+  >
     <button
+      type="button"
       class="tag-btn"
       :class="{ active: activeTag === '全部' }"
+      :aria-pressed="activeTag === '全部'"
       @click="emit('select', '全部')"
     >
       全部
@@ -24,8 +30,10 @@ const emit = defineEmits<{
     <button
       v-for="tag in tags"
       :key="tag"
+      type="button"
       class="tag-btn"
       :class="{ active: activeTag === tag }"
+      :aria-pressed="activeTag === tag"
       @click="emit('select', tag)"
     >
       {{ tag }}
@@ -36,33 +44,40 @@ const emit = defineEmits<{
 
 <style scoped>
 .tag-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border: 1px solid var(--color-border);
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
   background: transparent;
   color: var(--color-text-secondary);
-  outline: none;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .tag-btn:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 7%, transparent);
+  color: var(--color-text);
+}
+
+.tag-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .tag-btn.active {
-  border-color: var(--color-primary);
-  background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
-  color: #fff;
+  background: color-mix(in srgb, var(--color-primary) 13%, transparent);
+  color: var(--color-primary);
+  font-weight: 600;
 }
 
 .tag-count {
   font-size: 12px;
-  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
 }
 </style>
