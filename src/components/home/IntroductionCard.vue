@@ -23,7 +23,7 @@ function navigateTo(path: string) {
     :bordered="false"
     content-style="height: 100%; display: flex; flex-direction: column;"
   >
-    <div class="flex flex-col justify-between h-full">
+    <div class="flex flex-col justify-between gap-8 h-full">
       <div class="space-y-6">
         <div>
           <p
@@ -57,7 +57,7 @@ function navigateTo(path: string) {
           <p>正在学习 Kubernetes · Flink · Agent</p>
         </div>
       </div>
-      <div class="flex gap-4">
+      <div class="flex flex-wrap gap-4">
         <button class="gradient-btn" @click="navigateTo('/project')">
           查看项目
         </button>

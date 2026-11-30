@@ -43,6 +43,8 @@ function handleToggle() {
       <NButton
         quaternary
         circle
+        :aria-label="`切换主题，当前为${label}`"
+        style="color: var(--color-text)"
         @click="handleToggle"
         class="theme-toggle-btn transition-all duration-300 hover:scale-110 active:scale-95"
       >

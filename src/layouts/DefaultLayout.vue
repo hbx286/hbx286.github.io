@@ -5,9 +5,10 @@ import AppFooter from '@/components/layout/AppFooter.vue'
 
 <template>
   <div class="flex flex-col min-h-screen theme-transition">
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
     <AppHeader />
 
-    <main class="flex-1">
+    <main id="main-content" class="flex-1" tabindex="-1">
       <RouterView v-slot="{ Component }">
         <transition name="fade" mode="out-in">
           <component :is="Component" />
@@ -22,7 +23,9 @@ import AppFooter from '@/components/layout/AppFooter.vue'
 <style scoped>
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+  transition:
+    opacity 0.35s var(--ease-out-expo),
+    transform 0.35s var(--ease-out-expo);
 }
 
 .fade-enter-from,

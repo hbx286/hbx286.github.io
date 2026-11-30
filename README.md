@@ -1,4 +1,4 @@
-# HBX Lab
+# hbx
 
 使用 Vue 3、TypeScript 和 Vite 构建的个人站点，包含技术栈、项目和学习笔记。
 

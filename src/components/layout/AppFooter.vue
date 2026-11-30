@@ -3,12 +3,10 @@
 <template>
   <footer class="border-t py-8 mt-12" :class="$style.footer">
     <div class="max-w-7xl mx-auto px-6 text-center">
-      <div
-        class="flex flex-col items-center justify-center gap-3"
-      >
+      <div class="flex flex-col items-center justify-center gap-3">
         <!-- Copyright -->
         <p class="text-sm" :class="$style.copyright">
-          © 2026 HBX Lab. All rights reserved.
+          © 2026 hbx. All rights reserved.
         </p>
         <p class="text-xs" style="color: var(--color-text-muted)">
           Built with Vue 3 + Tailwind CSS

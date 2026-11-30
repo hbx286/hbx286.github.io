@@ -36,7 +36,7 @@ const exploring = computed(() => profile.exploring.join(' · '))
       </div>
 
       <!-- Info -->
-      <div class="grid grid-cols-2 gap-2.5 w-full">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
         <StatsCard title="地点" :value="profile.location">
           <template #icon>
             <Icon icon="mdi:map-marker-outline" />
