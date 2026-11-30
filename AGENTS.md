@@ -15,6 +15,12 @@
 
 只检查而不修改文件时，可运行 `npx eslint .`、`npx oxlint .` 和 `npx prettier --check src/`。
 
+## 路由与部署
+
+本站使用 Vue Router 的 `createWebHistory()`，地址采用 `/home`、`/note/<slug>` 等普通路径。不要改用 `createWebHashHistory()` 或生成 `/#/...` 链接。
+
+站点部署在 GitHub Pages。新增页面或笔记路由时，确保构建产物包含对应路径的静态入口（`<路径>/index.html`），并验证该地址可以直接打开和刷新。只有确认旧 Hash 链接已被公开使用时，才评估迁移兼容。
+
 ## 编码风格与命名
 
 遵循 `.editorconfig` 和 `.prettierrc.json`：两个空格缩进、LF 换行、单引号、不写分号，Prettier 行宽为 72。Vue 组件使用 PascalCase 文件名，例如 `SkillCard.vue`；页面入口使用 `views/<页面>/index.vue`；TypeScript 工具和数据文件使用小写短横线命名。优先使用明确的类型与小型、单一职责的组件。新增注释使用中文，必要的技术名词可保留英文。

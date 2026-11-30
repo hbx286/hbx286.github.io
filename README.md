@@ -18,4 +18,4 @@ npm run dev
 3. `category` 使用 `src/data/note-categories.ts` 中已有的 `key`；新增分类时同步更新该文件。
 4. 如需为未来的关系展示预留关联，可用 `relatedSlugs` 填写其他笔记的 `slug`。
 
-笔记列表会自动汇总标签。分享文章时使用站内生成的 `/#/note/<slug>` 地址；哈希路由保证 GitHub Pages 上的文章链接可以直接打开。
+笔记列表会自动汇总标签。分享文章时使用站内生成的 `/note/<slug>` 地址。构建时会为已知页面和笔记生成静态入口，使 GitHub Pages 可以直接打开这些路径。
