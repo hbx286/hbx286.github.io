@@ -3,11 +3,12 @@ defineOptions({
   name: 'ProjectView',
 })
 import ProjectGrid from '@/components/project/ProjectGrid.vue'
+import PageContainer from '@/components/layout/PageContainer.vue'
 import { projects } from '@/data/projects'
 </script>
 
 <template>
-  <div class="max-w-7xl mx-auto px-6 py-12">
+  <PageContainer size="wide" class="py-12">
     <!-- Header -->
     <div class="mb-10">
       <h1
@@ -23,7 +24,7 @@ import { projects } from '@/data/projects'
 
     <!-- Project Grid -->
     <ProjectGrid :projects="projects" />
-  </div>
+  </PageContainer>
 </template>
 
 <style scoped></style>

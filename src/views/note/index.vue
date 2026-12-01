@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import NoteFilter from '@/components/note/NoteFilter.vue'
 import NoteGroup from '@/components/note/NoteGroup.vue'
+import PageContainer from '@/components/layout/PageContainer.vue'
 
 import { notes } from '@/data/notes'
 import { categories } from '@/data/note-categories'
@@ -66,7 +67,7 @@ function onTagSelect(tag: string) {
 </script>
 
 <template>
-  <div class="note-page max-w-5xl mx-auto px-6 py-12 md:py-16">
+  <PageContainer size="default" class="note-page py-12 md:py-16">
     <header class="note-intro">
       <h1>笔记</h1>
       <p class="note-description">记录学到的知识与工具的使用方法。</p>
@@ -130,7 +131,7 @@ function onTagSelect(tag: string) {
         </p>
       </div>
     </div>
-  </div>
+  </PageContainer>
 </template>
 
 <style scoped>

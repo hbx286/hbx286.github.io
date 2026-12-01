@@ -32,6 +32,10 @@ watch(
 <template>
   <article class="experience">
     <div class="experience-heading">
+      <div class="experience-time">
+        <span class="period">{{ period }}</span>
+        <span v-if="duration" class="duration">{{ duration }}</span>
+      </div>
       <div class="logo" aria-hidden="true">
         <img
           v-if="experience.logo && !logoFailed"
@@ -66,10 +70,6 @@ watch(
           <Icon icon="mdi:map-marker-outline" aria-hidden="true" />
           <span>{{ experience.location }}</span>
         </p>
-      </div>
-      <div class="experience-time">
-        <span class="period">{{ period }}</span>
-        <span v-if="duration" class="duration">{{ duration }}</span>
       </div>
     </div>
 
@@ -123,18 +123,19 @@ watch(
 
 <style scoped>
 .experience {
-  max-width: 690px;
+  width: 100%;
+  min-width: 0;
 }
 
 .experience-heading {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) max-content;
+  grid-template-columns: 56px minmax(0, 1fr);
   align-items: start;
   gap: 14px;
 }
 
 .experience-time {
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: flex-end;
   gap: 6px;
@@ -148,6 +149,7 @@ watch(
   font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .duration {
@@ -200,6 +202,7 @@ watch(
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .title-row a {
@@ -319,7 +322,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 8px;
+  padding: 2px 7px;
   border: 1px solid var(--color-border);
   border-radius: 5px;
   color: var(--color-text-secondary);
@@ -333,20 +336,68 @@ watch(
   font-size: 15px;
 }
 
-@media (max-width: 700px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   .experience-heading {
-    grid-template-columns: 56px minmax(0, 1fr);
-    gap: 6px 14px;
+    grid-template-columns: 56px minmax(0, 1fr) max-content;
   }
 
   .experience-time {
+    display: flex;
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .heading-copy {
     grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .experience-heading {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+
+  .experience-time {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 4px 10px;
     padding-top: 0;
     text-align: left;
+  }
+
+  .period {
+    white-space: normal;
+  }
+
+  .logo {
+    grid-column: 1;
+    grid-row: 2;
+    width: 44px;
+    min-height: 44px;
+  }
+
+  .logo :deep(svg) {
+    font-size: 24px;
+  }
+
+  .heading-copy {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .title-row h3 {
+    font-size: 18px;
   }
 }
 </style>

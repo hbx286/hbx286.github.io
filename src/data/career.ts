@@ -6,11 +6,17 @@ export const careerExperiences: CareerExperience[] = [
     type: 'project',
     startDate: '2026-06',
     title: '个人开发者',
-    location: "中国·广东·广州",
+    location: '中国·广东·广州',
     description: '',
     achievements: [],
     technologies: [
-      'Python', 'FastAPI', 'PostgreSQL', 'Doris', 'LangGraph', 'Vue3', 'TypeScript'
+      'Python',
+      'FastAPI',
+      'PostgreSQL',
+      'Doris',
+      'LangGraph',
+      'Vue3',
+      'TypeScript',
     ],
     projects: [
       {
@@ -22,10 +28,16 @@ export const careerExperiences: CareerExperience[] = [
           '设计数仓元数据层：将数据表结构、字段关系、维度信息及原子/复合指标体系录入PostgreSQL，作为Agent 的语义上下文，支撑多维度下钻分析与复合指标查询',
           '安全设计：数据权限由服务端Tool 强制注入、不受用户Prompt 控制；SQL 执行层限制只读查询，降低Prompt 注入导致越权访问及危险数据库操作的风险',
           '通过Prompt 工程引导Agent 对模糊问题主动反问澄清（如确认目标游戏与分析维度），避免臆测查询，提升回答可信度',
-          '基于Vue3+TypeScript 实现问数界面，后端SSE 流式推送分析过程'
+          '基于Vue3+TypeScript 实现问数界面，后端SSE 流式推送分析过程',
         ],
         technologies: [
-          'FastAPI', 'PostgreSQL', 'Doris', 'LangGraph', 'Vue3', 'TypeScript', 'Tailwind CSS'
+          'FastAPI',
+          'PostgreSQL',
+          'Doris',
+          'LangGraph',
+          'Vue3',
+          'TypeScript',
+          'Tailwind CSS',
         ],
         url: 'https://github.com/hbx286/data-pilot',
       },
@@ -38,7 +50,7 @@ export const careerExperiences: CareerExperience[] = [
     endDate: '2026-05',
     title: 'B公司',
     subtitle: 'Python 开发工程师',
-    location: "中国·广东·广州",
+    location: '中国·广东·广州',
     // description: '',
     achievements: [
       '负责游戏大数据平台后端开发，覆盖游戏数据接入、权限设计与多维报表查询等核心服务，支撑投放、运营、客服及媒介的数据需求',
@@ -47,8 +59,15 @@ export const careerExperiences: CareerExperience[] = [
       '完成部分前端功能开发（Vue 3 + TypeScript），实现全栈交付',
     ],
     technologies: [
-      'FastAPI', 'Tortoise ORM', 'PostgreSQL', 'Doris', 'Docker',
-      'Vue3', 'TypeScript', 'Tailwind CSS', 'APScheduler',
+      'FastAPI',
+      'Tortoise ORM',
+      'PostgreSQL',
+      'Doris',
+      'Docker',
+      'Vue3',
+      'TypeScript',
+      'Tailwind CSS',
+      'APScheduler',
     ],
     projects: [
       {
@@ -59,10 +78,18 @@ export const careerExperiences: CareerExperience[] = [
           '负责平台核心后端开发：设计并实现多维报表、自定义指标、行为日志分析等模块的接口，支撑8类业务报表及 6 类关键用户行为日志查询',
           '设计多维度数据权限体系：通过 APScheduler 定时同步飞书组织架构，结合游戏项目维度实现“组织+游戏”双轴权限控制，保障数据隔离',
           '基于 Doris 构建 ODS→DWD→DWS→ADS 分层数仓模型，并完成多维报表开发',
-          '完成配套前端功能开发 (Vue 3 + TypeScript + Tailwind CSS)'
+          '完成配套前端功能开发 (Vue 3 + TypeScript + Tailwind CSS)',
         ],
         technologies: [
-          'FastAPI', 'Tortoise ORM', 'PostgreSQL', 'Doris', 'Docker', 'Vue3', 'TypeScript', 'Tailwind CSS', 'APScheduler'
+          'FastAPI',
+          'Tortoise ORM',
+          'PostgreSQL',
+          'Doris',
+          'Docker',
+          'Vue3',
+          'TypeScript',
+          'Tailwind CSS',
+          'APScheduler',
         ],
       },
     ],
@@ -74,7 +101,7 @@ export const careerExperiences: CareerExperience[] = [
     endDate: '2025-06',
     title: 'A公司',
     subtitle: '后端开发工程师',
-    location: "中国·广东·广州",
+    location: '中国·广东·广州',
     // description: '回顾这一阶段接触的问题，以及形成的工程经验。',
     achievements: [
       '参与游戏推广系统、游戏运营平台的数据库结构设计与后端接口开发',
@@ -84,7 +111,18 @@ export const careerExperiences: CareerExperience[] = [
       '定期进行代码审查，与团队分享最佳实践，持续提升代码质量与可维护性',
     ],
     technologies: [
-      'Python', 'FastAPI', 'Asyncio', 'SQLAlchemy', 'MySQL', 'Redis', 'ClickHouse', 'Celery', 'RabbitMQ', 'Schedule', 'httpx', 'Kubernetes'
+      'Python',
+      'FastAPI',
+      'Asyncio',
+      'SQLAlchemy',
+      'MySQL',
+      'Redis',
+      'ClickHouse',
+      'Celery',
+      'RabbitMQ',
+      'Schedule',
+      'httpx',
+      'Kubernetes',
     ],
     projects: [
       {
@@ -96,10 +134,19 @@ export const careerExperiences: CareerExperience[] = [
           '针对媒体 API 异步延迟返回的特性（如广告分包），基于 Celery + RabbitMQ 构建异步任务链路，通过任务重试与状态轮询处理媒体侧异步结果',
           '参与曝光/点击数据的采集与入库方案（FastAPI + Redis + Celery），支撑多渠道数据的统一存储，为归因匹配打下数据基础',
           '基于定时增量任务与 Redis 缓存完成点击/注册数据匹配，实现用户近实时归因',
-          '基于 Schedule + httpx 实现转化数据回传至媒体端，助力广告模型优化，转化事件媒体回传成功率稳定在95%以上'
+          '基于 Schedule + httpx 实现转化数据回传至媒体端，助力广告模型优化，转化事件媒体回传成功率稳定在95%以上',
         ],
         technologies: [
-          'FastAPI', 'Asyncio', 'SQLAlchemy', 'MySQL', 'Redis', 'Celery', 'RabbitMQ', 'Schedule', 'httpx', 'Kubernetes'
+          'FastAPI',
+          'Asyncio',
+          'SQLAlchemy',
+          'MySQL',
+          'Redis',
+          'Celery',
+          'RabbitMQ',
+          'Schedule',
+          'httpx',
+          'Kubernetes',
         ],
       },
       {
@@ -109,22 +156,33 @@ export const careerExperiences: CareerExperience[] = [
         contributions: [
           '基于ClickHouse 构建运营报表的指标计算与多维查询',
           '对接研发侧用户接口，落地封禁、限制等风控处置能力，打通恶意行为“识别→处置”闭环',
-          '通过定时任务扫描聊天记录、登录、设备等多源数据，按规则识别恶意行为（如恶意发言、引流等），并推送告警至运营群，辅助运营快速响应'
+          '通过定时任务扫描聊天记录、登录、设备等多源数据，按规则识别恶意行为（如恶意发言、引流等），并推送告警至运营群，辅助运营快速响应',
         ],
         technologies: [
-          'FastAPI', 'MySQL', 'SQLAlchemy', 'ClickHouse', 'Kubernetes'
+          'FastAPI',
+          'MySQL',
+          'SQLAlchemy',
+          'ClickHouse',
+          'Kubernetes',
         ],
       },
       {
         id: 'game-sdk-server',
         name: '游戏 SDK 服务端',
-        description: '游戏 SDK 服务端，提供游戏 SDK 的接入、数据上报、数据分析等功能',
+        description:
+          '游戏 SDK 服务端，提供游戏 SDK 的接入、数据上报、数据分析等功能',
         contributions: [
           '负责游戏 SDK 服务端的开发：提供游戏 SDK 的接入、数据上报、数据分析等功能',
-          '负责游戏 SDK 服务端的维护：确保游戏 SDK 服务端的稳定运行'
+          '负责游戏 SDK 服务端的维护：确保游戏 SDK 服务端的稳定运行',
         ],
         technologies: [
-          'FastAPI', 'SQLAlchemy', 'MySQL', 'Redis', 'Celery', 'RabbitMQ', 'Kubernetes'
+          'FastAPI',
+          'SQLAlchemy',
+          'MySQL',
+          'Redis',
+          'Celery',
+          'RabbitMQ',
+          'Kubernetes',
         ],
       },
     ],
@@ -136,23 +194,40 @@ export const careerExperiences: CareerExperience[] = [
     endDate: '2023-06',
     title: '某大学',
     subtitle: '本科·电子信息工程',
-    location: "中国·广东·广州",
+    location: '中国·广东·广州',
     description: '',
     technologies: [
-      'Python', 'Flask', 'MySQL', 'OpenCV-Python', 'Nginx'
+      'Python',
+      'Flask',
+      'MySQL',
+      'OpenCV-Python',
+      'Nginx',
     ],
     projects: [
       {
         id: 'education-project',
         name: '基于云计算与深度学习的三文鱼新鲜度识别',
-        description: '基于云平台开发小程序对采集的三文鱼肉进行新鲜度检测，用户可使用小程序通过本地上传三文鱼肉图片或拍摄三文鱼肉图片从而得知三文鱼是否新鲜以及预测出存放时间，可供用户购买时参考决策。',
+        description:
+          '基于云平台开发小程序对采集的三文鱼肉进行新鲜度检测，用户可使用小程序通过本地上传三文鱼肉图片或拍摄三文鱼肉图片从而得知三文鱼是否新鲜以及预测出存放时间，可供用户购买时参考决策。',
         contributions: [
-          '服务部署', '数据预处理', '神经网络搭建与模型训练', '小程序上线'
+          '服务部署',
+          '数据预处理',
+          '神经网络搭建与模型训练',
+          '小程序上线',
         ],
         technologies: [
-          'Python', 'Flask', 'MySQL', 'OpenCV-Python', 'PyTorch', 'WXML', 'WXSS', 'JavaScript', 'uWSGI', 'Nginx'
+          'Python',
+          'Flask',
+          'MySQL',
+          'OpenCV-Python',
+          'PyTorch',
+          'WXML',
+          'WXSS',
+          'JavaScript',
+          'uWSGI',
+          'Nginx',
         ],
-      }
-    ]
+      },
+    ],
   },
 ]

@@ -15,7 +15,8 @@ defineProps<{
     class="group skill-card rounded-2xl border p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1"
     :style="{
       borderColor: 'var(--color-border)',
-      backgroundColor: 'color-mix(in srgb, var(--color-card) 60%, transparent)',
+      backgroundColor:
+        'color-mix(in srgb, var(--color-card) 60%, transparent)',
     }"
   >
     <div class="flex items-center gap-3 mb-5">
@@ -25,7 +26,10 @@ defineProps<{
       >
         <Icon :icon="icon" class="text-lg" :style="{ color }" />
       </div>
-      <h3 class="text-base font-semibold" style="color: var(--color-text)">
+      <h3
+        class="text-base font-semibold"
+        style="color: var(--color-text)"
+      >
         {{ title }}
       </h3>
     </div>
@@ -41,7 +45,11 @@ defineProps<{
           border: '1px solid' + ' ' + color + '30',
         }"
       >
-        <Icon :icon="item.icon" class="text-xs flex-shrink-0" :style="{ color }" />
+        <Icon
+          :icon="item.icon"
+          class="text-xs flex-shrink-0"
+          :style="{ color }"
+        />
         <span>{{ item.name }}</span>
       </span>
     </div>
@@ -54,7 +62,11 @@ defineProps<{
 .skill-card:hover {
   border-color: var(--color-border-hover) !important;
   box-shadow: 0 0 24px rgba(34, 211, 238, 0.12);
-  background: color-mix(in srgb, var(--color-card) 80%, transparent) !important;
+  background: color-mix(
+    in srgb,
+    var(--color-card) 80%,
+    transparent
+  ) !important;
 }
 
 .skill-tag {

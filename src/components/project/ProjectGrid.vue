@@ -9,7 +9,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="max-w-7xl mx-auto">
+  <div>
     <!-- 空状态 -->
     <div
       v-if="projects.length === 0"
@@ -18,7 +18,8 @@ defineProps<{
       <div
         class="flex h-24 w-24 items-center justify-center rounded-full mb-6 border"
         :style="{
-          backgroundColor: 'color-mix(in srgb, var(--color-card) 60%, transparent)',
+          backgroundColor:
+            'color-mix(in srgb, var(--color-card) 60%, transparent)',
           borderColor: 'var(--color-border)',
           color: 'var(--color-text-muted)',
         }"

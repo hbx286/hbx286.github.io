@@ -49,7 +49,14 @@ function hasDetails(project: CareerProject): boolean {
           :aria-controls="panelId(project.id)"
           @click="toggleProject(project.id)"
         >
-          <span>{{ project.name }}</span>
+          <span class="project-copy">
+            <span class="project-name">{{ project.name }}</span>
+            <span
+              v-if="project.description && !isExpanded(project.id)"
+              class="project-summary"
+              >{{ project.description }}</span
+            >
+          </span>
           <Icon icon="mdi:chevron-down" aria-hidden="true" />
         </button>
         <div v-else class="project-static">{{ project.name }}</div>
@@ -119,7 +126,7 @@ function hasDetails(project: CareerProject): boolean {
 
 <style scoped>
 .projects {
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
 .projects h4 {
@@ -139,7 +146,7 @@ function hasDetails(project: CareerProject): boolean {
 
 .project-list {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .project {
@@ -152,19 +159,43 @@ function hasDetails(project: CareerProject): boolean {
 .project-toggle {
   display: flex;
   width: 100%;
-  min-height: 46px;
+  min-height: 52px;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 16px;
+  padding: 12px 16px;
   border: 0;
   background: transparent;
   color: var(--color-text);
   cursor: pointer;
   font: inherit;
-  font-size: 15px;
-  font-weight: 600;
   text-align: left;
+}
+
+.project-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.project-name {
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.project-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .project-static {

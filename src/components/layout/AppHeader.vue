@@ -4,6 +4,7 @@ import { NButton } from 'naive-ui'
 import { Icon } from '@iconify/vue'
 import { useRoute, useRouter } from 'vue-router'
 import ThemeToggle from './ThemeToggle.vue'
+import PageContainer from './PageContainer.vue'
 import { profile } from '@/data/profile'
 
 const router = useRouter()
@@ -50,8 +51,9 @@ const menuList = computed(() => {
     :class="$style.header"
     @keydown.esc="closeMenuOnEscape"
   >
-    <div
-      class="max-w-7xl mx-auto h-full flex items-center justify-between gap-3 px-4 sm:px-6"
+    <PageContainer
+      size="wide"
+      class="h-full flex items-center justify-between gap-3"
     >
       <!-- Left -->
       <div class="flex shrink-0 items-center gap-3">
@@ -124,7 +126,7 @@ const menuList = computed(() => {
           />
         </button>
       </div>
-    </div>
+    </PageContainer>
     <nav
       v-show="mobileMenuOpen"
       id="mobile-navigation"

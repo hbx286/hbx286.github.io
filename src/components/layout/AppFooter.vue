@@ -1,8 +1,10 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import PageContainer from './PageContainer.vue'
+</script>
 
 <template>
   <footer class="border-t py-8 mt-12" :class="$style.footer">
-    <div class="max-w-7xl mx-auto px-6 text-center">
+    <PageContainer size="wide" class="text-center">
       <div class="flex flex-col items-center justify-center gap-3">
         <!-- Copyright -->
         <p class="text-sm" :class="$style.copyright">
@@ -12,7 +14,7 @@
           Built with Vue 3 + Tailwind CSS
         </p>
       </div>
-    </div>
+    </PageContainer>
   </footer>
 </template>
 

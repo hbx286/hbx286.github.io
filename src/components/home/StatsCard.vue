@@ -10,7 +10,8 @@ defineProps<{
     class="group stats-card flex items-center gap-3 rounded-xl border py-3 px-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5"
     :style="{
       borderColor: 'var(--color-border)',
-      backgroundColor: 'color-mix(in srgb, var(--color-card) 60%, transparent)',
+      backgroundColor:
+        'color-mix(in srgb, var(--color-card) 60%, transparent)',
     }"
   >
     <span
@@ -43,6 +44,10 @@ defineProps<{
 .stats-card:hover {
   border-color: var(--color-border-hover) !important;
   box-shadow: 0 0 24px rgba(34, 211, 238, 0.12);
-  background: color-mix(in srgb, var(--color-card) 80%, transparent) !important;
+  background: color-mix(
+    in srgb,
+    var(--color-card) 80%,
+    transparent
+  ) !important;
 }
 </style>

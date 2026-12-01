@@ -9,7 +9,7 @@ const showGraph = ref(false)
 </script>
 
 <template>
-  <section class="mt-24">
+  <section>
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="text-3xl font-bold" style="color: var(--color-text)">
@@ -75,7 +75,7 @@ const showGraph = ref(false)
     <!-- Card view (default) -->
     <div
       v-if="!showGraph"
-      class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
+      class="skill-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5"
     >
       <SkillCard
         v-for="item in skills"

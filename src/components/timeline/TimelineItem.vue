@@ -2,6 +2,8 @@
 withDefaults(
   defineProps<{
     current?: boolean
+    period: string
+    duration?: string
   }>(),
   { current: false },
 )
@@ -9,6 +11,10 @@ withDefaults(
 
 <template>
   <li class="timeline-item" :class="{ current }">
+    <div class="timeline-date">
+      <span class="period">{{ period }}</span>
+      <span v-if="duration" class="duration">{{ duration }}</span>
+    </div>
     <div class="timeline-axis" aria-hidden="true">
       <span class="timeline-marker"></span>
     </div>
@@ -19,13 +25,41 @@ withDefaults(
 <style scoped>
 .timeline-item {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr);
-  column-gap: 24px;
-  padding-bottom: 46px;
+  grid-template-columns: 160px 18px minmax(0, 1fr);
+  column-gap: 16px;
+  padding-bottom: 40px;
 }
 
 .timeline-item:last-child {
   padding-bottom: 0;
+}
+
+.timeline-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  padding-top: 1px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.period {
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.current .period {
+  color: var(--color-primary);
+}
+
+.duration {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .timeline-axis {
@@ -36,7 +70,7 @@ withDefaults(
 .timeline-axis::after {
   position: absolute;
   top: 12px;
-  bottom: -46px;
+  bottom: -40px;
   left: 50%;
   width: 1px;
   background: var(--color-border-hover);
@@ -50,7 +84,7 @@ withDefaults(
 .timeline-marker {
   position: absolute;
   z-index: 1;
-  top: 4px;
+  top: 5px;
   left: 50%;
   width: 9px;
   height: 9px;
@@ -69,15 +103,26 @@ withDefaults(
   min-width: 0;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 1023px) {
   .timeline-item {
     grid-template-columns: 18px minmax(0, 1fr);
     column-gap: 16px;
-    padding-bottom: 40px;
+  }
+
+  .timeline-date {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .timeline-item {
+    grid-template-columns: 16px minmax(0, 1fr);
+    column-gap: 10px;
+    padding-bottom: 36px;
   }
 
   .timeline-axis::after {
-    bottom: -40px;
+    bottom: -36px;
   }
 }
 </style>

@@ -20,8 +20,7 @@ export const routes: RouteRecordRaw[] = [
         component: () => import('@/views/home/index.vue'),
         meta: {
           title: '关于我',
-          description:
-            '了解 hbx 的工作履历、项目经历、实验室探索。',
+          description: '了解 hbx 的工作履历、项目经历、实验室探索。',
           // icon: 'mdi:home',
         },
       },

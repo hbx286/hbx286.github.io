@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 
 import { notes } from '@/data/notes'
 import { renderNote, type RenderedNote } from '@/utils/render-note'
+import PageContainer from '@/components/layout/PageContainer.vue'
 
 defineOptions({ name: 'NoteDetailView' })
 
@@ -95,7 +96,7 @@ async function copyShellCode(event: MouseEvent) {
 </script>
 
 <template>
-  <div class="note-detail max-w-5xl mx-auto px-6 py-12 md:py-16">
+  <PageContainer size="default" class="note-detail py-12 md:py-16">
     <nav class="breadcrumb" aria-label="面包屑导航">
       <RouterLink :to="{ name: 'note' }">笔记</RouterLink>
       <template v-if="note">
@@ -171,7 +172,7 @@ async function copyShellCode(event: MouseEvent) {
         文章暂时无法加载。
       </p>
     </template>
-  </div>
+  </PageContainer>
 </template>
 
 <style scoped>
