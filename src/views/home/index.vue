@@ -4,6 +4,7 @@ defineOptions({
 })
 import ProfileCard from '@/components/home/ProfileCard.vue'
 import IntroductionCard from '@/components/home/IntroductionCard.vue'
+import CareerTimeline from '@/components/home/career/CareerTimeline.vue'
 import SkillSection from '@/components/home/SkillSection.vue'
 import { ref, onMounted } from 'vue'
 
@@ -38,6 +39,7 @@ onMounted(() => {
         <ProfileCard />
       </div>
     </div>
+    <CareerTimeline class="mt-24" />
     <div
       class="transition-all duration-700 delay-300"
       :style="{

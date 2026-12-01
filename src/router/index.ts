@@ -19,8 +19,9 @@ export const routes: RouteRecordRaw[] = [
         name: 'home',
         component: () => import('@/views/home/index.vue'),
         meta: {
-          title: '首页',
-          description: defaultDescription,
+          title: '关于我',
+          description:
+            '了解 hbx 的工作履历、项目经历、实验室探索。',
           // icon: 'mdi:home',
         },
       },
@@ -58,16 +59,6 @@ export const routes: RouteRecordRaw[] = [
         path: 'note/:slug',
         name: 'note-detail',
         component: () => import('@/views/note/detail.vue'),
-      },
-      {
-        path: 'about',
-        name: 'about',
-        component: () => import('@/views/about/index.vue'),
-        meta: {
-          title: '关于我',
-          description: 'hbx 的关于我页面，目前暂无公开内容。',
-          // icon: 'mdi:about',
-        },
       },
     ],
   },

@@ -1,0 +1,43 @@
+/** 技术名称对应的 Iconify 图标，供各页面共用。 */
+export const technologyIcons: ReadonlyMap<string, string> = new Map([
+  ['Python', 'devicon:python'],
+  ['Asyncio', 'mdi:sync'],
+  ['FastAPI', 'devicon:fastapi'],
+  ['httpx', 'mdi:web'],
+  ['SQLAlchemy', 'devicon:sqlalchemy'],
+  ['Tortoise ORM', 'mdi:database-cog-outline'],
+  ['Celery', 'simple-icons:celery'],
+  ['APScheduler', 'mdi:timer-cog-outline'],
+  ['Schedule', 'mdi:calendar-clock-outline'],
+  ['LangGraph', 'mdi:graph-outline'],
+  ['Flask', 'devicon:flask'],
+  ['Pandas', 'devicon:pandas'],
+  ['Go', 'devicon:go'],
+  ['Gin', 'logos:gin'],
+  ['PostgreSQL', 'devicon:postgresql'],
+  ['MySQL', 'devicon:mysql'],
+  ['Redis', 'devicon:redis'],
+  ['MongoDB', 'devicon:mongodb'],
+  ['RabbitMQ', 'devicon:rabbitmq'],
+  ['Doris', 'simple-icons:apachedoris'],
+  ['Clickhouse', 'devicon:clickhouse'],
+  ['ClickHouse', 'devicon:clickhouse'],
+  ['Kafka', 'devicon:apachekafka'],
+  ['Docker', 'mdi:docker'],
+  ['Kubernetes', 'devicon:kubernetes'],
+  ['Nginx', 'devicon:nginx'],
+  ['Vue 3', 'devicon:vuejs'],
+  ['Vue3', 'devicon:vuejs'],
+  ['TypeScript', 'devicon:typescript'],
+  ['Tailwind CSS', 'devicon:tailwindcss'],
+  ['OpenCV-Python', 'devicon:opencv'],
+  ['PyTorch', 'devicon:pytorch'],
+  ['WXML', 'mdi:code-tags'],
+  ['WXSS', 'mdi:code-tags'],
+  ['JavaScript', 'devicon:javascript'],
+  ['uWSGI', 'mdi:server-outline'],
+])
+
+export function getTechnologyIcon(technology: string): string {
+  return technologyIcons.get(technology) ?? 'mdi:code-tags'
+}

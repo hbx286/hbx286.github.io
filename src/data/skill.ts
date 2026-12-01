@@ -1,4 +1,5 @@
 import type { SkillGroup } from '@/types/skill'
+import { getTechnologyIcon } from './technology-icons'
 
 export const skills: SkillGroup[] = [
   {
@@ -6,10 +7,10 @@ export const skills: SkillGroup[] = [
     icon: 'devicon:python',
     color: '#3b82f6',
     skills: [
-      { name: 'FastAPI', icon: 'devicon:fastapi' },
-      { name: 'SQLAlchemy', icon: 'devicon:sqlalchemy' },
-      { name: 'Flask', icon: 'devicon:flask' },
-      { name: 'Pandas', icon: 'devicon:pandas' },
+      { name: 'FastAPI', icon: getTechnologyIcon('FastAPI') },
+      { name: 'SQLAlchemy', icon: getTechnologyIcon('SQLAlchemy') },
+      { name: 'Flask', icon: getTechnologyIcon('Flask') },
+      { name: 'Pandas', icon: getTechnologyIcon('Pandas') },
     ],
   },
 
@@ -17,7 +18,7 @@ export const skills: SkillGroup[] = [
     title: 'Go 生态',
     icon: 'devicon:go',
     color: '#06b6d4',
-    skills: [{ name: 'Gin', icon: 'logos:gin' }],
+    skills: [{ name: 'Gin', icon: getTechnologyIcon('Gin') }],
   },
 
   {
@@ -25,10 +26,10 @@ export const skills: SkillGroup[] = [
     icon: 'mdi:database',
     color: '#10b981',
     skills: [
-      { name: 'PostgreSQL', icon: 'devicon:postgresql' },
-      { name: 'MySQL', icon: 'devicon:mysql' },
-      { name: 'Redis', icon: 'devicon:redis' },
-      { name: 'MongoDB', icon: 'devicon:mongodb' },
+      { name: 'PostgreSQL', icon: getTechnologyIcon('PostgreSQL') },
+      { name: 'MySQL', icon: getTechnologyIcon('MySQL') },
+      { name: 'Redis', icon: getTechnologyIcon('Redis') },
+      { name: 'MongoDB', icon: getTechnologyIcon('MongoDB') },
     ],
   },
 
@@ -37,9 +38,9 @@ export const skills: SkillGroup[] = [
     icon: 'ep:data-analysis',
     color: '#f59e0b',
     skills: [
-      { name: 'Doris', icon: 'simple-icons:apachedoris' },
-      { name: 'Clickhouse', icon: 'devicon:clickhouse' },
-      { name: 'Kafka', icon: 'devicon:apachekafka' },
+      { name: 'Doris', icon: getTechnologyIcon('Doris') },
+      { name: 'Clickhouse', icon: getTechnologyIcon('Clickhouse') },
+      { name: 'Kafka', icon: getTechnologyIcon('Kafka') },
     ],
   },
 

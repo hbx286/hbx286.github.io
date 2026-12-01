@@ -23,7 +23,6 @@ const staticRouteEntries: Plugin = {
       'project',
       'lab',
       'note',
-      'about',
       ...notes.map(({ slug }) => `note/${slug}`),
     ]
 

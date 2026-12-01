@@ -30,7 +30,7 @@ function navigateTo(path: string) {
             class="text-sm font-medium tracking-wider uppercase"
             style="color: var(--color-text-secondary)"
           >
-            Hi, I'm
+            关于我
           </p>
 
           <h1
@@ -62,9 +62,7 @@ function navigateTo(path: string) {
           查看项目
         </button>
 
-        <button class="outline-btn" @click="navigateTo('/about')">
-          联系我
-        </button>
+        <a class="outline-btn" href="#career">查看经历</a>
       </div>
     </div>
   </NCard>
@@ -101,6 +99,9 @@ function navigateTo(path: string) {
 }
 
 .outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 38px;
   padding: 0 22px;
   border: 1px solid var(--color-secondary);
@@ -110,6 +111,7 @@ function navigateTo(path: string) {
   color: var(--color-secondary);
   cursor: pointer;
   background: transparent;
+  text-decoration: none;
   transition:
     transform 0.2s var(--ease-out-expo),
     background 0.3s ease,
